@@ -184,6 +184,8 @@
     "metaKeywords": ["transcodage audio", "conversion audio", "convertisseur MP3", "extracteur audio", "vidéo vers audio", "format audio", "outil audio en ligne"]
   },
   "errors": {
+    "notFoundDesc": "La page que vous cherchez n'existe pas, ou a pu être déplacée ou supprimée.",
+    "notFoundSuggest": "Essayez l'un de ces outils",
     "notFound": "Page non trouvée",
     "serverError": "Erreur serveur",
     "backHome": "Retour à l'accueil",

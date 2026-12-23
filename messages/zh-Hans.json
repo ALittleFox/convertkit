@@ -184,6 +184,8 @@
     "metaKeywords": ["音频转码", "音频转换", "MP3转换", "音频提取", "视频转音频", "音频格式", "在线音频工具"]
   },
   "errors": {
+    "notFoundDesc": "你访问的页面不存在，可能已被移动或删除。",
+    "notFoundSuggest": "试试这些工具",
     "notFound": "页面不存在",
     "serverError": "服务器错误",
     "backHome": "返回首页",

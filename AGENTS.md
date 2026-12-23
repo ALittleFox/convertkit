@@ -39,6 +39,13 @@ pnpm test:e2e    # Playwright，必须全绿
    `public/ffmpeg/` 被 gitignore，由 `scripts/copy-ffmpeg.mjs` 拷贝。
    不要提交这些文件，也不要把拷贝逻辑依赖 npm 的 `prebuild` 钩子。
 
+6. **`not-found` 里不能用 next-intl 的服务端 API**
+   Next 从根布局渲染 `not-found`，它在 `[locale]` 布局的
+   `NextIntlClientProvider` 之外。`getTranslations()` / `getLocale()` 会抛
+   "No intl context found"，页面变成 **500** 而不是 404。
+   `components/not-found-view.tsx` 因此是客户端组件，从 URL 解析 locale
+   后直接 import `messages/<locale>.json`；链接也不能用 `@/i18n/navigation`。
+
 ## 代码约定
 
 - **路径别名** `@/*`（指向仓库根）。ESLint 严格要求 0 warning，新增

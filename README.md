@@ -87,7 +87,8 @@ pic-html/
 │   │   ├── favicon/            # Favicon 生成
 │   │   ├── transcode/          # 视频转码
 │   │   ├── audio/              # 音频转码
-│   │   └── privacy/            # 隐私声明
+│   │   ├── privacy/            # 隐私声明
+│   │   └── not-found.tsx       # 404（locale 段内边界）
 │   ├── globals.css             # Tailwind v4 + 主题变量 + 字体栈
 │   ├── robots.ts               # robots.txt（静态生成）
 │   ├── sitemap.ts              # sitemap.xml（含 hreflang 互链）
@@ -103,6 +104,7 @@ pic-html/
 │   ├── video-settings-panel.tsx
 │   ├── audio-settings-panel.tsx
 │   ├── summary-bar.tsx         # 统计摘要
+│   ├── not-found-view.tsx      # 404 内容（客户端解析 locale）
 │   ├── faq.tsx                 # 常见问题（原生 <details>，无额外依赖）
 │   ├── json-ld.tsx             # 结构化数据（服务端渲染）
 │   ├── language-switcher.tsx   # 语言切换（纯 URL，无 cookie）
@@ -161,6 +163,10 @@ pnpm test:e2e   # Playwright E2E
 - **不使用 cookie**：语言完全由浏览器/系统设置决定。站内切换语言只改变 URL。
 - **旧格式兼容**：`/compress/zh-Hans` → **301** `/zh-Hans/compress`
   （该格式的语言是显式的，可以安全地永久重定向）。
+- **404 页面**：Next 只构建一个全局 `_not-found`，且它在 `[locale]` 布局之外，
+  拿不到 `NextIntlClientProvider`（在其中调用 next-intl 的服务端 API 会抛
+  "No intl context found"，表现为 500）。因此 `components/not-found-view.tsx`
+  是客户端组件：从 URL 解析 locale 后直接加载对应的 messages JSON。
 
 ## 部署
 
